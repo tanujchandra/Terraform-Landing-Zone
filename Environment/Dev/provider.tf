@@ -1,10 +1,4 @@
 terraform {
-  backend "azurerm" {
-    resource_group_name  = "rg-state"
-    storage_account_name = "strtanuj"
-    container_name       = "conttanuj"
-    key                  = "rg.terraform.tfstate"
-  }
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -15,5 +9,9 @@ terraform {
 
 
 provider "azurerm" {
-  features {}
+  features {
+    resource_group {
+      prevent_deletion_if_contains_resources = false
+    }
+  }
 }
